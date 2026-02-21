@@ -1,0 +1,215 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>System Access</title>
+    <style>
+    body {
+        background-color: black;
+        color: #00ff00;
+        font-family: monospace;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .container {
+        max-width: 600px;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    button {
+        background: black;
+        color: #00ff00;
+        border: 1px solid #00ff00;
+        padding: 10px 20px;
+        margin-top: 20px;
+        cursor: pointer;
+        font-family: monospace;
+    }
+
+    button:hover {
+        background: #00ff00;
+        color: black;
+    }</style>
+</head>
+<body>
+
+<div id="screen1">
+    <p>ACCESSING DEVICE...</p>
+    <p>SCANNING TARGET...</p>
+    <p>TARGET IDENTIFIED: DURGA_PRASAD</p>
+    <p>GAME HISTORY FOUND...</p>
+    <p>FREE FIRE RECORD ANALYZED...</p>
+    <p><strong>STATUS: CHALLENGE REQUIRED.</strong></p>
+
+    <button onclick="nextScreen()">ENTER SYSTEM</button>
+</div>
+
+<div id="screen2" class="hidden">
+    <h1>YOU HAVE BEEN SELECTED</h1>
+    <h2>FOR THE ULTIMATE</h2>
+    <h1>FREE FIRE REMATCH</h1>
+
+    <p>Time: Tonight 9PM</p>
+    <p>Only legends survive.</p>
+    <P>rara chuskundam </P>
+
+    <button onclick="accept()">READY</button>
+</div>
+
+<script>
+function nextScreen() {
+    document.getElementById("screen1").classList.add("hidden");
+    document.getElementById("screen2").classList.remove("hidden");
+}
+
+function accept() {
+    alert("See you on Free Fire 😎🔥");
+}
+</script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Breach</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00;
+            font-family: monospace;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 700px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        button {
+            background: black;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            padding: 12px 25px;
+            margin-top: 25px;
+            cursor: pointer;
+            font-family: monospace;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #00ff00;
+            color: black;
+        }
+
+        .glitch {
+            font-size: 28px;
+            animation: glitch 0.8s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 red; }
+            25% { text-shadow: -2px 0 blue; }
+            50% { text-shadow: 2px 0 lime; }
+            75% { text-shadow: -2px 0 purple; }
+            100% { text-shadow: 2px 0 red; }
+        }
+
+        .cursor::after {
+            content: "_";
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="screen1">
+        <p id="typing" class="cursor"></p>
+    </div>
+
+    <div id="screen2" class="hidden">
+        <h1 class="glitch">YOU HAVE BEEN SELECTED</h1>
+        <h2>FOR THE ULTIMATE</h2>
+        <h1 class="glitch">FREE FIRE REMATCH</h1>
+
+        <p>Defeats detected: 27</p>
+        <p>Ego level: CRITICAL</p>
+        <p>Time: Tonight 8PM</p>
+
+        <button onclick="accept()">I ACCEPT MY FATE</button>
+    </div>
+
+</div>
+
+<script>
+const lines = [
+    "ACCESSING DEVICE...",
+    "SCANNING TARGET...",
+    "TARGET IDENTIFIED: DURGA_PRASAD",
+    "GAME HISTORY FOUND...",
+    "FREE FIRE RECORD ANALYZED...",
+    "STATUS: CHALLENGE REQUIRED..."
+];
+
+let i = 0;
+let j = 0;
+let currentLine = "";
+let isDeleting = false;
+
+function typeEffect() {
+    if (i < lines.length) {
+        if (j < lines[i].length) {
+            currentLine += lines[i][j];
+            document.getElementById("typing").innerHTML = currentLine;
+            j++;
+            setTimeout(typeEffect, 40);
+        } else {
+            currentLine += "<br>";
+            document.getElementById("typing").innerHTML = currentLine;
+            i++;
+            j = 0;
+            setTimeout(typeEffect, 500);
+        }
+    } else {
+        setTimeout(showScreen2, 1000);
+    }
+}
+
+function showScreen2() {
+    document.getElementById("screen1").classList.add("hidden");
+    document.getElementById("screen2").classList.remove("hidden");
+}
+
+function accept() {
+    alert("See you on Free Fire 😎🔥");
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>
